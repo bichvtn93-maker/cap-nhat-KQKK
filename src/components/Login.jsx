@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { login } from '../api.js';
+import { LogoIcon, UserIcon, LockIcon } from './Icons.jsx';
 
 export default function Login({ onLogin }) {
   const [username, setUsername] = useState('');
@@ -23,11 +24,23 @@ export default function Login({ onLogin }) {
 
   return (
     <form className="card login-card" onSubmit={handleSubmit}>
-      <h2>Đăng nhập</h2>
+      <div className="card-header">
+        <div className="logo-mark">
+          <LogoIcon />
+        </div>
+        <h2>Đăng nhập</h2>
+        <p>Nộp biên bản Tổng kiểm kê cửa hàng</p>
+      </div>
 
       <label>
-        Tài khoản
+        <span className="field-label">
+          <span className="field-icon purple">
+            <UserIcon />
+          </span>
+          Tài khoản
+        </span>
         <input
+          type="text"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           autoComplete="username"
@@ -36,7 +49,12 @@ export default function Login({ onLogin }) {
       </label>
 
       <label>
-        Mật khẩu
+        <span className="field-label">
+          <span className="field-icon purple">
+            <LockIcon />
+          </span>
+          Mật khẩu
+        </span>
         <input
           type="password"
           value={password}

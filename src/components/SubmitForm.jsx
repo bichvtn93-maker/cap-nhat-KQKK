@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { searchSite, submit, fileToPayload } from '../api.js';
+import { StoreIcon, CalendarIcon, ImageIcon, SearchIcon, UploadCloudIcon } from './Icons.jsx';
 
 function yesterdayIsoDate() {
   const d = new Date();
@@ -87,14 +88,25 @@ export default function SubmitForm({ session, onAuthExpired }) {
     }
   }
 
+  const fileList = Array.from(files);
+
   return (
     <form className="card" onSubmit={handleSubmit}>
-      <h2>Thông tin biên bản</h2>
+      <div className="card-header" style={{ marginBottom: 0 }}>
+        <h2>Thông tin biên bản</h2>
+        <p>Điền đầy đủ thông tin rồi đính kèm ảnh/file biên bản</p>
+      </div>
 
       <label>
-        Site
+        <span className="field-label">
+          <span className="field-icon purple">
+            <StoreIcon />
+          </span>
+          Site
+        </span>
         <div className="site-row">
           <input
+            type="text"
             value={site}
             onChange={(e) => {
               setSite(e.target.value);
@@ -105,35 +117,67 @@ export default function SubmitForm({ session, onAuthExpired }) {
             required
           />
           <button type="button" onClick={handleSearch} disabled={searching}>
+            <SearchIcon />
             {searching ? 'Đang tìm...' : 'Tìm kiếm'}
           </button>
         </div>
       </label>
 
       <label>
-        Tên cửa hàng
-        <input value={storeName} readOnly placeholder="Tự động điền sau khi tìm kiếm" />
+        <span className="field-label">
+          <span className="field-icon purple">
+            <StoreIcon />
+          </span>
+          Tên cửa hàng
+        </span>
+        <input type="text" value={storeName} readOnly placeholder="Tự động điền sau khi tìm kiếm" />
       </label>
 
       <label>
-        Miền
-        <input value={region} readOnly />
+        <span className="field-label">
+          <span className="field-icon green">
+            <StoreIcon />
+          </span>
+          Miền
+        </span>
+        <input type="text" value={region} readOnly />
       </label>
 
       <label>
-        Ngày kiểm kê
+        <span className="field-label">
+          <span className="field-icon green">
+            <CalendarIcon />
+          </span>
+          Ngày kiểm kê
+        </span>
         <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
       </label>
 
       <label>
-        Ảnh / file đính kèm
-        <input
-          type="file"
-          multiple
-          accept="image/*,application/pdf"
-          onChange={(e) => setFiles(e.target.files)}
-          required
-        />
+        <span className="field-label">
+          <span className="field-icon orange">
+            <ImageIcon />
+          </span>
+          Ảnh / file đính kèm
+        </span>
+        <div className="file-drop">
+          <input
+            type="file"
+            multiple
+            accept="image/*,application/pdf"
+            onChange={(e) => setFiles(e.target.files)}
+            required
+          />
+          <div className="file-drop-icon">
+            <UploadCloudIcon />
+          </div>
+          <strong>
+            {fileList.length > 0
+              ? `Đã chọn ${fileList.length} file`
+              : 'Chạm để chụp ảnh hoặc chọn file'}
+          </strong>
+          <span>Hỗ trợ ảnh (JPG, PNG) và PDF, chọn được nhiều file</span>
+        </div>
       </label>
 
       {error && <div className="error">{error}</div>}

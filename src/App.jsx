@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Login from './components/Login.jsx';
 import SubmitForm from './components/SubmitForm.jsx';
+import { LogoIcon, LogoutIcon } from './components/Icons.jsx';
 
 const SESSION_KEY = 'tkk_session';
 
@@ -33,14 +34,34 @@ export default function App() {
     setSession(null);
   }
 
+  const initials = session?.fullname
+    ? session.fullname.trim().split(/\s+/).slice(-1)[0][0].toUpperCase()
+    : '';
+
   return (
     <div className="page">
       <header className="topbar">
-        <h1>Nộp biên bản Tổng kiểm kê</h1>
+        <div className="brand">
+          <div className="brand-mark">
+            <LogoIcon />
+          </div>
+          <div className="brand-text">
+            <h1>Nộp biên bản TKK</h1>
+            <span>Tổng kiểm kê cửa hàng</span>
+          </div>
+        </div>
         {session && (
           <div className="user-box">
-            <span>{session.fullname}</span>
-            <button onClick={handleLogout}>Đăng xuất</button>
+            <div className="avatar">{initials}</div>
+            <span className="fullname">{session.fullname}</span>
+            <button
+              className="icon-btn"
+              onClick={handleLogout}
+              title="Đăng xuất"
+              aria-label="Đăng xuất"
+            >
+              <LogoutIcon />
+            </button>
           </div>
         )}
       </header>

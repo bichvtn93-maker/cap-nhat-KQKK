@@ -1,4 +1,7 @@
-const APPS_SCRIPT_URL = import.meta.env.VITE_APPS_SCRIPT_URL;
+// URL Web App cua Apps Script backend (deploy qua clasp).
+// Doi gia tri nay neu deploy lai Apps Script va co URL/deployment ID moi.
+const APPS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbwnpi9ioSKZpHtUbBmlmFb6B3lWH-zlYdL9ThlOyrD_Z59_PLIpDjHEiaAXYvMKaFtSCQ/exec';
 
 /**
  * Goi backend Apps Script.
@@ -7,11 +10,6 @@ const APPS_SCRIPT_URL = import.meta.env.VITE_APPS_SCRIPT_URL;
  * duoc preflight, neu dung application/json request se bi loi CORS.
  */
 async function callApi(action, payload = {}) {
-  if (!APPS_SCRIPT_URL) {
-    throw new Error(
-      'Chua cau hinh VITE_APPS_SCRIPT_URL. Tao file .env.production theo mau .env.example.'
-    );
-  }
   const res = await fetch(APPS_SCRIPT_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },

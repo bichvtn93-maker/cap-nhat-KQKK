@@ -28,10 +28,7 @@ Mỗi khi sửa code trong Apps Script editor, phải bấm **Deploy → Manage 
    ```
    npm install
    ```
-3. Copy file `.env.example` thành `.env.production` (đúng tên này), dán URL Apps Script đã deploy ở Phần 1 vào:
-   ```
-   VITE_APPS_SCRIPT_URL=https://script.google.com/macros/s/xxxxxxxx/exec
-   ```
+3. URL Apps Script Web App đã được ghi thẳng vào hằng số `APPS_SCRIPT_URL` trong `src/api.js` — nếu deploy lại Apps Script và có URL mới, mở file đó sửa lại giá trị.
 4. Chạy thử:
    ```
    npm run dev
@@ -54,7 +51,7 @@ Mỗi khi sửa code trong Apps Script editor, phải bấm **Deploy → Manage 
 5. Vào tab **Actions** của repo, sẽ thấy workflow "Deploy to GitHub Pages" tự chạy sau khi push. Đợi chạy xong (dấu tích xanh).
 6. Vào lại **Settings → Pages**, sẽ thấy đường link dạng `https://<username>.github.io/<ten-repo>/` — đây là link gửi cho 40 người dùng.
 
-> File `.env.production` chứa URL Apps Script sẽ được đóng gói vào bản build khi Actions chạy `npm run build`, nên không cần cấu hình gì thêm trên GitHub.
+> Vì URL Apps Script nằm sẵn trong `src/api.js` (đã commit vào repo), Actions chỉ cần chạy `npm run build` là ra bản build đúng, không cần cấu hình biến môi trường gì thêm trên GitHub.
 
 ## Cấu trúc thư mục
 
@@ -64,17 +61,16 @@ Lưu trữ Biên bản kết quả kiểm kê/
     Code.gs                  # code backend, dán vào Apps Script editor (Phần 1)
   webapp/                    # đây là thư mục repo sẽ đẩy lên GitHub (Phần 3)
     src/
-      api.js                 # gọi Apps Script (login, searchSite, submit)
+      api.js                 # gọi Apps Script (login, searchSite, submit) - chứa URL Apps Script
       App.jsx                # điều hướng Login <-> Form theo trạng thái đăng nhập
       components/Login.jsx
       components/SubmitForm.jsx
     vite.config.js           # nhớ sửa `base` theo tên repo GitHub
-    .env.production          # chứa VITE_APPS_SCRIPT_URL (bạn tự tạo, xem .env.example)
 ```
 
 ## Xử lý sự cố thường gặp
 
-- **Lỗi CORS / fetch failed**: kiểm tra lại URL trong `.env.production` phải kết thúc bằng `/exec`, và deployment Apps Script phải để "Who has access: Anyone".
+- **Lỗi CORS / fetch failed**: kiểm tra lại hằng số `APPS_SCRIPT_URL` trong `src/api.js` phải kết thúc bằng `/exec`, và deployment Apps Script phải để access "Anyone" (ANYONE_ANONYMOUS).
 - **Đăng nhập báo "Khong tim thay tai khoan"**: kiểm tra đúng cột `username` trong tab Users, không có khoảng trắng thừa.
 - **Tìm Site báo "Khong tim thay"**: kiểm tra mã ở ô đang gõ có khớp chính xác cột `Ma_CH` trong tab DanhMucCH (không phân biệt hoa/thường).
 - **Nộp bị lỗi/timeout với file to**: Apps Script giới hạn dung lượng 1 lần gọi khoảng 50MB (đã mã hóa base64), nếu ảnh quá nặng nên nén bớt trước khi chọn.
